@@ -26,7 +26,9 @@ export default function BundleCard({ bundle }) {
             key={p.id}
             src={p.images[0]}
             alt={p.name}
-            className={`size-24 rounded-full border-4 border-white bg-fog object-cover shadow-[0_8px_24px_-12px_rgba(15,27,45,0.4)] ${i ? "-ms-6" : ""}`}
+            className={`size-24 rounded-full border-4 border-white bg-fog object-cover shadow-[0_8px_24px_-12px_rgba(15,27,45,0.4)] ${
+              i ? "-ms-6" : ""
+            }`}
           />
         ))}
       </div>
@@ -44,12 +46,13 @@ export default function BundleCard({ bundle }) {
         <div>
           <div className="text-xs text-mute line-through">{fa(total)}</div>
           <div className="text-xl font-extrabold">
-            {fa(price)} <span className="text-xs font-normal text-mute">تومان</span>
+            {fa(price)}{" "}
+            <span className="text-xs font-normal text-mute">تومان</span>
           </div>
         </div>
         <button
           type="button"
-          className={`${btnSignal} !px-5 !py-2.5 text-sm`}
+          className={`${btnSignal} px-5! py-2.5! text-sm`}
           onClick={() => {
             bundle.items.forEach((p) => add(p));
             notify("پک به سبد خرید اضافه شد");

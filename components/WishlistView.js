@@ -19,8 +19,12 @@ export default function WishlistView() {
           <Heart className="size-9" strokeWidth={1.4} />
         </div>
         <p className="text-lg font-bold">لیست علاقه‌مندی‌های شما خالی است</p>
-        <p className="text-[15px] text-mute">روی قلب هر کالا بزنید تا بعداً سریع پیدایش کنید.</p>
-        <Link href="/shop" className={btnPrimary}>مشاهده فروشگاه</Link>
+        <p className="text-[15px] text-mute">
+          روی قلب هر کالا بزنید تا بعداً سریع پیدایش کنید.
+        </p>
+        <Link href="/shop" className={btnPrimary}>
+          مشاهده فروشگاه
+        </Link>
       </div>
     );
   }

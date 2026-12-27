@@ -31,9 +31,14 @@ function Otp({ value, onChange }) {
           autoComplete={i === 0 ? "one-time-code" : "off"}
           aria-label={`رقم ${i + 1}`}
           onChange={(e) => set(i, e.target.value)}
-          onKeyDown={(e) => e.key === "Backspace" && !d && i > 0 && refs.current[i - 1]?.focus()}
+          onKeyDown={(e) =>
+            e.key === "Backspace" && !d && i > 0 && refs.current[i - 1]?.focus()
+          }
           onPaste={(e) => {
-            const t = e.clipboardData.getData("text").replace(/\D/g, "").slice(0, 5);
+            const t = e.clipboardData
+              .getData("text")
+              .replace(/\D/g, "")
+              .slice(0, 5);
             if (t) {
               e.preventDefault();
               onChange(t);
@@ -85,20 +90,30 @@ export default function AuthForm({ mode }) {
   return (
     <div className="grid min-h-[calc(100vh-108px)] lg:grid-cols-2">
       <div className="flex items-center justify-center px-5 py-12 sm:px-10">
-        <div className="w-full max-w-[400px]">
+        <div className="w-full max-w-100">
           <div className="mb-10 lg:hidden">
             <Logo />
           </div>
           {step === 2 ? (
-            <button type="button" onClick={() => setStep(1)} className="mb-6 flex items-center gap-1.5 text-sm text-mute hover:text-ink">
+            <button
+              type="button"
+              onClick={() => setStep(1)}
+              className="mb-6 flex items-center gap-1.5 text-sm text-mute hover:text-ink"
+            >
               <ArrowRight className="size-4" /> ویرایش شماره
             </button>
           ) : null}
-          <h1 className="text-3xl font-extrabold">{step === 2 ? "کد تایید را وارد کنید" : title}</h1>
+          <h1 className="text-3xl font-extrabold">
+            {step === 2 ? "کد تایید را وارد کنید" : title}
+          </h1>
           <p className="mt-2 text-[15px] text-mute">
             {step === 2 ? (
               <>
-                کد پنج‌رقمی به <b dir="ltr" className="text-ink">{phone || "۰۹۱۲۳۴۵۶۷۸۹"}</b> ارسال شد. (برای تست هر کدی بزنید)
+                کد پنج‌رقمی به{" "}
+                <b dir="ltr" className="text-ink">
+                  {phone || "۰۹۱۲۳۴۵۶۷۸۹"}
+                </b>{" "}
+                ارسال شد. (برای تست هر کدی بزنید)
               </>
             ) : isLogin ? (
               "شماره موبایل خود را وارد کنید."
@@ -108,12 +123,24 @@ export default function AuthForm({ mode }) {
           </p>
 
           {isLogin && step === 1 ? (
-            <div className="mt-7 grid grid-cols-2 rounded-full bg-fog p-1 text-sm font-semibold" role="tablist">
+            <div
+              className="mt-7 grid grid-cols-2 rounded-full bg-fog p-1 text-sm font-semibold"
+              role="tablist"
+            >
               {[
                 ["otp", "کد پیامکی"],
                 ["password", "رمز عبور"],
               ].map(([id, l]) => (
-                <button key={id} type="button" role="tab" aria-selected={method === id} onClick={() => setMethod(id)} className={`rounded-full py-2.5 transition ${method === id ? "bg-white shadow-sm" : "text-mute"}`}>
+                <button
+                  key={id}
+                  type="button"
+                  role="tab"
+                  aria-selected={method === id}
+                  onClick={() => setMethod(id)}
+                  className={`rounded-full py-2.5 transition ${
+                    method === id ? "bg-white shadow-sm" : "text-mute"
+                  }`}
+                >
                   {l}
                 </button>
               ))}
@@ -125,18 +152,49 @@ export default function AuthForm({ mode }) {
               <>
                 {!isLogin ? (
                   <Field label="نام و نام خانوادگی">
-                    <input value={name} onChange={(e) => setName(e.target.value)} required placeholder="مثلا علی رضایی" className={inputCls} />
+                    <input
+                      value={name}
+                      onChange={(e) => setName(e.target.value)}
+                      required
+                      placeholder="مثلا علی رضایی"
+                      className={inputCls}
+                    />
                   </Field>
                 ) : null}
                 <Field label="شماره موبایل">
-                  <input value={phone} onChange={(e) => setPhone(e.target.value)} required inputMode="tel" placeholder="09123456789" dir="ltr" className={`${inputCls} text-start`} />
+                  <input
+                    value={phone}
+                    onChange={(e) => setPhone(e.target.value)}
+                    required
+                    inputMode="tel"
+                    placeholder="09123456789"
+                    dir="ltr"
+                    className={`${inputCls} text-start`}
+                  />
                 </Field>
                 {isLogin && method === "password" ? (
                   <Field label="رمز عبور">
                     <div className="relative">
-                      <input value={pass} onChange={(e) => setPass(e.target.value)} required type={show ? "text" : "password"} placeholder="••••••••" dir="ltr" className={`${inputCls} text-start`} />
-                      <button type="button" onClick={() => setShow((v) => !v)} aria-label={show ? "پنهان کردن رمز" : "نمایش رمز"} className="absolute end-3 top-1/2 -translate-y-1/2 text-mute hover:text-ink">
-                        {show ? <EyeOff className="size-5" /> : <Eye className="size-5" />}
+                      <input
+                        value={pass}
+                        onChange={(e) => setPass(e.target.value)}
+                        required
+                        type={show ? "text" : "password"}
+                        placeholder="••••••••"
+                        dir="ltr"
+                        className={`${inputCls} text-start`}
+                      />
+                      <button
+                        type="button"
+                        onClick={() => setShow((v) => !v)}
+                        aria-label={show ? "پنهان کردن رمز" : "نمایش رمز"}
+                        className="absolute inset-e-3 top-1/2 -translate-y-1/2 text-mute hover:text-ink"
+                      >
+                        {show ? (
+                          <EyeOff className="size-5" />
+                        ) : (
+                          <Eye className="size-5" />
+                        )}
                       </button>
                     </div>
                   </Field>
@@ -148,23 +206,56 @@ export default function AuthForm({ mode }) {
                 {!isLogin ? (
                   <Field label="رمز عبور دلخواه">
                     <div className="relative">
-                      <input value={pass} onChange={(e) => setPass(e.target.value)} required minLength={6} type={show ? "text" : "password"} placeholder="حداقل ۶ کاراکتر" dir="ltr" className={`${inputCls} text-start`} />
-                      <button type="button" onClick={() => setShow((v) => !v)} aria-label={show ? "پنهان کردن رمز" : "نمایش رمز"} className="absolute end-3 top-1/2 -translate-y-1/2 text-mute hover:text-ink">
-                        {show ? <EyeOff className="size-5" /> : <Eye className="size-5" />}
+                      <input
+                        value={pass}
+                        onChange={(e) => setPass(e.target.value)}
+                        required
+                        minLength={6}
+                        type={show ? "text" : "password"}
+                        placeholder="حداقل ۶ کاراکتر"
+                        dir="ltr"
+                        className={`${inputCls} text-start`}
+                      />
+                      <button
+                        type="button"
+                        onClick={() => setShow((v) => !v)}
+                        aria-label={show ? "پنهان کردن رمز" : "نمایش رمز"}
+                        className="absolute inset-e-3 top-1/2 -translate-y-1/2 text-mute hover:text-ink"
+                      >
+                        {show ? (
+                          <EyeOff className="size-5" />
+                        ) : (
+                          <Eye className="size-5" />
+                        )}
                       </button>
                     </div>
                   </Field>
                 ) : null}
               </>
             )}
-            <button type="submit" disabled={busy || (step === 2 && code.length < 5)} className={`${btnPrimary} h-[52px] w-full`}>
-              {busy ? "لحظه‌ای صبر کنید…" : step === 1 ? (isLogin && method === "password" ? "ورود" : "دریافت کد تایید") : isLogin ? "ورود" : "ساخت حساب"}
+            <button
+              type="submit"
+              disabled={busy || (step === 2 && code.length < 5)}
+              className={`${btnPrimary} h-13 w-full`}
+            >
+              {busy
+                ? "لحظه‌ای صبر کنید…"
+                : step === 1
+                ? isLogin && method === "password"
+                  ? "ورود"
+                  : "دریافت کد تایید"
+                : isLogin
+                ? "ورود"
+                : "ساخت حساب"}
             </button>
           </form>
 
           <p className="mt-8 text-center text-[15px] text-mute">
             {isLogin ? "حساب ندارید؟" : "قبلاً ثبت‌نام کرده‌اید؟"}{" "}
-            <Link href={isLogin ? "/register" : "/login"} className="font-bold text-signal hover:text-signal-dark">
+            <Link
+              href={isLogin ? "/register" : "/login"}
+              className="font-bold text-signal hover:text-signal-dark"
+            >
               {isLogin ? "ثبت‌نام کنید" : "وارد شوید"}
             </Link>
           </p>
@@ -172,12 +263,18 @@ export default function AuthForm({ mode }) {
       </div>
 
       <div className="relative hidden overflow-hidden bg-night lg:block">
-        <Img src={img(photo.power.charger, 1400)} alt="" className="absolute inset-0 size-full object-cover opacity-45" />
-        <div className="absolute inset-0 bg-gradient-to-t from-night via-night/60 to-night/30" />
+        <Img
+          src={img(photo.power.charger, 1400)}
+          alt=""
+          className="absolute inset-0 size-full object-cover opacity-45"
+        />
+        <div className="absolute inset-0 bg-linear-to-t from-night via-night/60 to-night/30" />
         <div className="relative flex h-full flex-col justify-between p-12 text-white">
           <Logo light />
           <div>
-            <p className="max-w-sm text-3xl font-extrabold leading-[1.6]">با حساب کاربری، سفارش‌هایت را لحظه‌به‌لحظه ببین.</p>
+            <p className="max-w-sm text-3xl font-extrabold leading-[1.6]">
+              با حساب کاربری، سفارش‌هایت را لحظه‌به‌لحظه ببین.
+            </p>
             <ul className="mt-6 space-y-2 text-[15px] text-white/70">
               <li>پیگیری سفارش و کد رهگیری</li>
               <li>ذخیره آدرس‌ها برای خرید سریع‌تر</li>

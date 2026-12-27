@@ -2,16 +2,38 @@ import Link from "next/link";
 import { Star, ChevronLeft } from "lucide-react";
 import { fa, percentOff } from "@/lib/format";
 
-export function Price({ price, oldPrice, size = "md", dark = false, className = "" }) {
+export function Price({
+  price,
+  oldPrice,
+  size = "md",
+  dark = false,
+  className = "",
+}) {
   const big = size === "lg";
   return (
-    <div className={`flex flex-wrap items-baseline gap-x-2 gap-y-0.5 ${className}`}>
-      <span className={`font-extrabold ${dark ? "text-white" : "text-ink"} ${big ? "text-[28px]" : "text-[17px]"}`}>
+    <div
+      className={`flex flex-wrap items-baseline gap-x-2 gap-y-0.5 ${className}`}
+    >
+      <span
+        className={`font-extrabold ${dark ? "text-white" : "text-ink"} ${
+          big ? "text-[28px]" : "text-[17px]"
+        }`}
+      >
         {fa(price)}
       </span>
-      <span className={`${dark ? "text-white/55" : "text-mute"} ${big ? "text-sm" : "text-xs"}`}>تومان</span>
+      <span
+        className={`${dark ? "text-white/55" : "text-mute"} ${
+          big ? "text-sm" : "text-xs"
+        }`}
+      >
+        تومان
+      </span>
       {oldPrice && oldPrice > price ? (
-        <span className={`line-through ${dark ? "text-white/40" : "text-mute/80"} ${big ? "text-base" : "text-xs"}`}>
+        <span
+          className={`line-through ${dark ? "text-white/40" : "text-mute/80"} ${
+            big ? "text-base" : "text-xs"
+          }`}
+        >
           {fa(oldPrice)}
         </span>
       ) : null}
@@ -33,8 +55,15 @@ export function OffBadge({ price, oldPrice, className = "" }) {
 
 export function Rating({ value, count, dark = false, className = "" }) {
   return (
-    <span className={`inline-flex items-center gap-1 text-xs ${dark ? "text-white/80" : "text-ink-2"} ${className}`}>
-      <Star className="size-3.5 fill-amber-400 text-amber-400" strokeWidth={0} />
+    <span
+      className={`inline-flex items-center gap-1 text-xs ${
+        dark ? "text-white/80" : "text-ink-2"
+      } ${className}`}
+    >
+      <Star
+        className="size-3.5 fill-amber-400 text-amber-400"
+        strokeWidth={0}
+      />
       <span className="font-bold">{value.toLocaleString("fa-IR")}</span>
       {count != null ? <span className="text-mute">({fa(count)})</span> : null}
     </span>
@@ -43,7 +72,10 @@ export function Rating({ value, count, dark = false, className = "" }) {
 
 export function Breadcrumb({ items }) {
   return (
-    <nav aria-label="مسیر صفحه" className="mb-5 flex flex-wrap items-center gap-1.5 text-[13px] text-mute">
+    <nav
+      aria-label="مسیر صفحه"
+      className="mb-5 flex flex-wrap items-center gap-1.5 text-[13px] text-mute"
+    >
       {items.map((item, i) => (
         <span key={i} className="flex items-center gap-1.5">
           {item.href ? (
@@ -60,19 +92,41 @@ export function Breadcrumb({ items }) {
   );
 }
 
-export function SectionHead({ title, sub, href, linkLabel = "مشاهده همه", light = false }) {
+export function SectionHead({
+  title,
+  sub,
+  href,
+  linkLabel = "مشاهده همه",
+  light = false,
+}) {
   return (
     <div className="mb-7 flex items-end justify-between gap-4">
       <div>
-        <h2 className={`text-2xl font-extrabold leading-tight sm:text-[32px] ${light ? "text-white" : "text-ink"}`}>
+        <h2
+          className={`text-2xl font-extrabold leading-tight sm:text-[32px] ${
+            light ? "text-white" : "text-ink"
+          }`}
+        >
           {title}
         </h2>
-        {sub ? <p className={`mt-1.5 text-sm ${light ? "text-white/60" : "text-mute"}`}>{sub}</p> : null}
+        {sub ? (
+          <p
+            className={`mt-1.5 text-sm ${
+              light ? "text-white/60" : "text-mute"
+            }`}
+          >
+            {sub}
+          </p>
+        ) : null}
       </div>
       {href ? (
         <Link
           href={href}
-          className={`group flex shrink-0 items-center gap-1 text-sm font-semibold ${light ? "text-white/80 hover:text-white" : "text-signal hover:text-signal-dark"}`}
+          className={`group flex shrink-0 items-center gap-1 text-sm font-semibold ${
+            light
+              ? "text-white/80 hover:text-white"
+              : "text-signal hover:text-signal-dark"
+          }`}
         >
           {linkLabel}
           <ChevronLeft className="size-4 transition-transform group-hover:-translate-x-0.5" />
@@ -85,9 +139,13 @@ export function SectionHead({ title, sub, href, linkLabel = "مشاهده همه
 export function PageTitle({ title, sub, children }) {
   return (
     <div className="border-b border-line bg-fog/60">
-      <div className="mx-auto max-w-[1280px] px-4 py-10 sm:px-6 sm:py-14">
-        <h1 className="text-3xl font-extrabold leading-tight sm:text-[40px]">{title}</h1>
-        {sub ? <p className="mt-3 max-w-2xl text-[15px] text-ink-2">{sub}</p> : null}
+      <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14">
+        <h1 className="text-3xl font-extrabold leading-tight sm:text-[40px]">
+          {title}
+        </h1>
+        {sub ? (
+          <p className="mt-3 max-w-2xl text-[15px] text-ink-2">{sub}</p>
+        ) : null}
         {children}
       </div>
     </div>
@@ -95,7 +153,9 @@ export function PageTitle({ title, sub, children }) {
 }
 
 export const Container = ({ children, className = "" }) => (
-  <div className={`mx-auto w-full max-w-[1280px] px-4 sm:px-6 ${className}`}>{children}</div>
+  <div className={`mx-auto w-full max-w-7xl px-4 sm:px-6 ${className}`}>
+    {children}
+  </div>
 );
 
 export const inputCls =

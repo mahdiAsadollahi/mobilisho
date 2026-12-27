@@ -8,7 +8,7 @@ export default function ContactForm() {
   const [sent, setSent] = useState(false);
   if (sent) {
     return (
-      <div className="fade-enter flex min-h-[320px] flex-col items-center justify-center gap-3 rounded-[28px] bg-emerald-50 p-8 text-center">
+      <div className="fade-enter flex min-h-80 flex-col items-center justify-center gap-3 rounded-[28px] bg-emerald-50 p-8 text-center">
         <span className="grid size-14 place-items-center rounded-full bg-ok text-white">
           <Check className="size-7" strokeWidth={2.5} />
         </span>

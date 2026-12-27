@@ -25,7 +25,7 @@ export default async function CategoryPage({ params }) {
     <>
       <section className="relative overflow-hidden border-b border-line bg-night text-white">
         <Img src={cat.image} alt="" className="absolute inset-0 size-full object-cover opacity-35" />
-        <div className="absolute inset-0 bg-gradient-to-l from-night via-night/80 to-night/30" />
+        <div className="absolute inset-0 bg-linear-to-l from-night via-night/80 to-night/30" />
         <Container className="relative py-14 sm:py-20">
           <h1 className="text-4xl font-extrabold sm:text-5xl">{cat.name}</h1>
           <p className="mt-3 max-w-lg text-white/70">{cat.blurb}</p>

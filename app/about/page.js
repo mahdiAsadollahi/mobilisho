@@ -7,9 +7,18 @@ import { photo, img } from "@/data/images";
 export const metadata = { title: "درباره ما" };
 
 const principles = [
-  ["فقط کالای اصل", "هر برند را مستقیم از نمایندگی رسمی تهیه می‌کنیم. اگر کالایی را نتوانیم تایید کنیم، نمی‌فروشیم."],
-  ["قیمت شفاف", "قیمت روی سایت قیمت نهایی است؛ هزینه پنهان یا تغییر بعد از سفارش نداریم."],
-  ["پشتیبانی که جواب می‌دهد", "تیم پشتیبانی ما خودش کالاها را استفاده کرده و می‌تواند راهنمای واقعی بدهد."],
+  [
+    "فقط کالای اصل",
+    "هر برند را مستقیم از نمایندگی رسمی تهیه می‌کنیم. اگر کالایی را نتوانیم تایید کنیم، نمی‌فروشیم.",
+  ],
+  [
+    "قیمت شفاف",
+    "قیمت روی سایت قیمت نهایی است؛ هزینه پنهان یا تغییر بعد از سفارش نداریم.",
+  ],
+  [
+    "پشتیبانی که جواب می‌دهد",
+    "تیم پشتیبانی ما خودش کالاها را استفاده کرده و می‌تواند راهنمای واقعی بدهد.",
+  ],
 ];
 
 const timeline = [
@@ -29,20 +38,30 @@ export default function AboutPage() {
               ما فقط یک کار می‌کنیم: لوازم جانبی گوشی را درست بفروشیم.
             </h1>
             <p className="mt-6 max-w-lg text-[17px] leading-9 text-ink-2">
-              موبایلی شو از یک غرفه کوچک شروع شد. امروز هم همان اصل را دنبال می‌کنیم: کالای سالم، قیمت روشن و پاسخ سریع.
+              موبایلی شو از یک غرفه کوچک شروع شد. امروز هم همان اصل را دنبال
+              می‌کنیم: کالای سالم، قیمت روشن و پاسخ سریع.
             </p>
           </div>
-          <div className="aspect-[5/4] overflow-hidden rounded-[32px] bg-fog">
-            <Img src={img(photo.phone.group, 1200)} alt="" className="size-full object-cover" />
+          <div className="aspect-5/4 overflow-hidden rounded-4xl bg-fog">
+            <Img
+              src={img(photo.phone.group, 1200)}
+              alt=""
+              className="size-full object-cover"
+            />
           </div>
         </Container>
       </section>
 
       <Container className="py-16 sm:py-24">
-        <h2 className="mb-10 text-3xl font-extrabold">اصولی که پایش می‌ایستیم</h2>
+        <h2 className="mb-10 text-3xl font-extrabold">
+          اصولی که پایش می‌ایستیم
+        </h2>
         <ul className="divide-y divide-line border-y border-line">
           {principles.map(([t, s]) => (
-            <li key={t} className="grid gap-3 py-8 md:grid-cols-[280px_1fr] md:gap-10">
+            <li
+              key={t}
+              className="grid gap-3 py-8 md:grid-cols-[280px_1fr] md:gap-10"
+            >
               <h3 className="text-xl font-extrabold">{t}</h3>
               <p className="max-w-xl text-[16px] leading-9 text-ink-2">{s}</p>
             </li>
@@ -56,7 +75,7 @@ export default function AboutPage() {
           <ol className="relative space-y-8 border-s border-line ps-8">
             {timeline.map(([y, t]) => (
               <li key={y} className="relative">
-                <span className="absolute -start-[37px] top-2 size-3 rounded-full border-2 border-signal bg-fog" />
+                <span className="absolute -inset-s-9.75 top-2 size-3 rounded-full border-2 border-signal bg-fog" />
                 <b className="text-lg text-signal">{y}</b>
                 <p className="mt-1 text-[16px] leading-8 text-ink-2">{t}</p>
               </li>
@@ -69,8 +88,13 @@ export default function AboutPage() {
         <h2 className="mb-10 text-3xl font-extrabold">مشتریان چه می‌گویند</h2>
         <div className="grid gap-px overflow-hidden rounded-[28px] border border-line bg-line md:grid-cols-3">
           {testimonials.map((t) => (
-            <figure key={t.name} className="flex flex-col justify-between gap-6 bg-white p-7">
-              <blockquote className="text-[16px] leading-9 text-ink-2">«{t.text}»</blockquote>
+            <figure
+              key={t.name}
+              className="flex flex-col justify-between gap-6 bg-white p-7"
+            >
+              <blockquote className="text-[16px] leading-9 text-ink-2">
+                «{t.text}»
+              </blockquote>
               <figcaption>
                 <b className="block">{t.name}</b>
                 <span className="text-sm text-mute">{t.role}</span>
@@ -79,7 +103,9 @@ export default function AboutPage() {
           ))}
         </div>
         <div className="mt-14 text-center">
-          <Link href="/shop" className={btnPrimary}>شروع خرید</Link>
+          <Link href="/shop" className={btnPrimary}>
+            شروع خرید
+          </Link>
         </div>
       </Container>
     </>

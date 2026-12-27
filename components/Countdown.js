@@ -26,7 +26,7 @@ export default function Countdown({ hours = 9, className = "" }) {
     <div className={`flex items-center gap-2 ${className}`} role="timer" aria-label="زمان باقی‌مانده">
       {parts.map((p, i) => (
         <div key={p.l} className="flex items-center gap-2">
-          <div className="min-w-[56px] rounded-xl bg-white/10 px-3 py-2 text-center">
+          <div className="min-w-14 rounded-xl bg-white/10 px-3 py-2 text-center">
             <div className="text-xl font-extrabold tabular-nums text-white">
               {left == null ? "--" : Number(pad(p.v)).toLocaleString("fa-IR", { minimumIntegerDigits: 2 })}
             </div>

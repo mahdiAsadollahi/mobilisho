@@ -31,23 +31,23 @@ function Hero() {
         <div className="order-1">
           <p className="mb-5 inline-flex items-center gap-2 rounded-full border border-line bg-white px-4 py-1.5 text-[13px] font-medium text-ink-2">
             <span className="size-2 rounded-full bg-ok" />
-            موجود در انبار تهران، ارسال همان روز
+            لوازم جانبی، تجربه‌ای متفاوت
           </p>
           <h1 className="text-[44px] font-extrabold leading-[1.15] sm:text-[64px]">
-            گوشی‌ات را
+            گوشیت رو
             <br />
             کامل کن.
           </h1>
-          <p className="mt-6 max-w-[460px] text-[17px] leading-9 text-ink-2">
-            قاب، شارژر، پاوربانک، ایرباد و ساعت هوشمند؛ همه اصل، با گارانتی و
-            بسته‌بندی دست‌نخورده.
+          <p className="mt-6 max-w-115 text-[17px] leading-9 text-ink-2">
+            از شارژ سریع تا صدای بی‌سیم؛ بهترین لوازم جانبی موبایل را با تضمین
+            اصالت در موبایلی‌شو پیدا کن.
           </p>
           <div className="mt-9 flex flex-wrap gap-3">
             <Link href="/shop" className={btnPrimary}>
-              مشاهده فروشگاه
+              مشاهده محصولات
             </Link>
             <Link href="/special-offers" className={btnGhost}>
-              تخفیف‌های امروز
+              تخفیف‌های ویژه
             </Link>
           </div>
           <dl className="mt-12 flex max-w-md">
@@ -73,7 +73,7 @@ function Hero() {
         </div>
 
         <div className="relative order-2 w-full">
-          <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[32px]  sm:aspect-[16/12] lg:aspect-[16/13]">
+          <div className="relative aspect-4/3 w-full overflow-hidden rounded-4xl  sm:aspect-16/12 lg:aspect-16/13">
             <Img
               src="/img/hero.png"
               alt="محصولات موبایلی شو"
@@ -130,7 +130,7 @@ function Categories() {
         alt=""
         className="absolute inset-0 size-full object-cover transition duration-700 group-hover:scale-105"
       />
-      <div className="absolute inset-0 bg-gradient-to-t from-night/75 via-night/10 to-transparent" />
+      <div className="absolute inset-0 bg-linear-to-t from-night/75 via-night/10 to-transparent" />
       <div className="absolute inset-x-0 bottom-0 p-5 text-white">
         <h3 className="text-lg font-extrabold sm:text-xl">{c.name}</h3>
         <p className="mt-0.5 line-clamp-1 text-xs text-white/70">{c.blurb}</p>
@@ -141,7 +141,7 @@ function Categories() {
     <section className="pt-16 sm:pt-24">
       <Container>
         <SectionHead title="دسته‌بندی‌ها" sub="هر چیزی که گوشی شما لازم دارد" />
-        <div className="grid auto-rows-[190px] grid-cols-2 gap-3 sm:auto-rows-[230px] sm:gap-4 lg:grid-cols-4">
+        <div className="grid auto-rows-47.5 grid-cols-2 gap-3 sm:auto-rows-57.5 sm:gap-4 lg:grid-cols-4">
           {tile(big, "col-span-2 row-span-2")}
           {rest.slice(0, 4).map((c) => tile(c))}
           {tile(rest[4])}
@@ -256,7 +256,7 @@ function Why() {
   return (
     <section className="pt-20 sm:pt-28">
       <Container className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
-        <div className="relative aspect-[5/4] overflow-hidden rounded-[32px] bg-fog">
+        <div className="relative aspect-5/4 overflow-hidden rounded-4xl bg-fog">
           <Img
             src={img(photo.phone.hand, 1200)}
             alt="گوشی در دست"
@@ -325,14 +325,14 @@ function Journal() {
         <div className="grid gap-6 lg:grid-cols-[1.3fr_1fr]">
           <Link
             href={`/blog/${lead.slug}`}
-            className="group relative block min-h-[360px] overflow-hidden rounded-[28px] bg-fog"
+            className="group relative block min-h-90 overflow-hidden rounded-[28px] bg-fog"
           >
             <Img
               src={lead.image}
               alt=""
               className="absolute inset-0 size-full object-cover transition duration-700 group-hover:scale-105"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-night/85 via-night/20 to-transparent" />
+            <div className="absolute inset-0 bg-linear-to-t from-night/85 via-night/20 to-transparent" />
             <div className="absolute inset-x-0 bottom-0 p-6 text-white sm:p-8">
               <span className="text-xs text-white/70">
                 {lead.category} · {lead.date}

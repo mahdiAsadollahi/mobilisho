@@ -37,7 +37,7 @@ export default function Footer() {
 
   return (
     <footer className="mt-24 bg-night text-white/75">
-      <div className="mx-auto max-w-[1280px] px-4 pb-28 pt-16 sm:px-6 lg:pb-10">
+      <div className="mx-auto max-w-7xl px-4 pb-28 pt-16 sm:px-6 lg:pb-10">
         <div className="grid gap-12 lg:grid-cols-[1.4fr_2.2fr]">
           <div>
             <Logo light />
@@ -108,7 +108,7 @@ export default function Footer() {
         <div className="mt-8 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-6 text-[13px] sm:flex-row">
           <p>© ۱۴۰۵ موبایلی شو. نسخه نمایشی طراحی.</p>
           <a href="https://instagram.com" aria-label="اینستاگرام" className="grid size-10 place-items-center rounded-full bg-white/8 hover:bg-white/15">
-            <Instagram className="size-[18px]" />
+            <Instagram className="size-4.5" />
           </a>
         </div>
       </div>

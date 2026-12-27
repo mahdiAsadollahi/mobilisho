@@ -17,7 +17,7 @@ const items = [
 export default function DashNav() {
   const pathname = usePathname();
   return (
-    <aside className="lg:sticky lg:top-[150px] lg:h-fit">
+    <aside className="lg:sticky lg:top-37.5 lg:h-fit">
       <div className="mb-6 hidden items-center gap-3 lg:flex">
         <span className="grid size-12 place-items-center rounded-full bg-signal text-lg font-extrabold text-white">{user.name[0]}</span>
         <div>
@@ -35,13 +35,13 @@ export default function DashNav() {
               aria-current={active ? "page" : undefined}
               className={`flex shrink-0 items-center gap-3 rounded-full px-4 py-2.5 text-[14.5px] font-semibold transition lg:rounded-2xl lg:py-3 ${active ? "bg-ink text-white" : "text-ink-2 hover:bg-fog"}`}
             >
-              <Icon className="size-[18px]" strokeWidth={1.8} />
+              <Icon className="size-4.5" strokeWidth={1.8} />
               {label}
             </Link>
           );
         })}
         <Link href="/login" className="flex shrink-0 items-center gap-3 rounded-full px-4 py-2.5 text-[14.5px] font-semibold text-coral hover:bg-red-50 lg:mt-4 lg:rounded-2xl lg:py-3">
-          <LogOut className="size-[18px]" strokeWidth={1.8} />
+          <LogOut className="size-4.5" strokeWidth={1.8} />
           خروج
         </Link>
       </nav>

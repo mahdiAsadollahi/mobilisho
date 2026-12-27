@@ -34,7 +34,9 @@ function reducer(state, action) {
       const exists = state.cart.find((i) => same(i, action.item));
       const cart = exists
         ? state.cart.map((i) =>
-            same(i, action.item) ? { ...i, qty: Math.min(i.qty + action.item.qty, 10) } : i
+            same(i, action.item)
+              ? { ...i, qty: Math.min(i.qty + action.item.qty, 10) }
+              : i
           )
         : [...state.cart, action.item];
       return { ...state, cart, drawer: true };
@@ -47,7 +49,10 @@ function reducer(state, action) {
           .filter((i) => i.qty > 0),
       };
     case "remove":
-      return { ...state, cart: state.cart.filter((i) => !same(i, action.item)) };
+      return {
+        ...state,
+        cart: state.cart.filter((i) => !same(i, action.item)),
+      };
     case "clear":
       return { ...state, cart: [], coupon: null };
     case "wish":
@@ -95,7 +100,11 @@ export function StoreProvider({ children }) {
     try {
       localStorage.setItem(
         KEY,
-        JSON.stringify({ cart: state.cart, wishlist: state.wishlist, coupon: state.coupon })
+        JSON.stringify({
+          cart: state.cart,
+          wishlist: state.wishlist,
+          coupon: state.coupon,
+        })
       );
     } catch {}
   }, [state.ready, state.cart, state.wishlist, state.coupon]);
@@ -103,7 +112,10 @@ export function StoreProvider({ children }) {
   const notify = useCallback((message) => {
     clearTimeout(timer.current);
     dispatch({ type: "toast", toast: { message, key: Date.now() } });
-    timer.current = setTimeout(() => dispatch({ type: "toast", toast: null }), 2600);
+    timer.current = setTimeout(
+      () => dispatch({ type: "toast", toast: null }),
+      2600
+    );
   }, []);
 
   const value = useMemo(() => {
@@ -112,12 +124,18 @@ export function StoreProvider({ children }) {
       .filter((l) => l.product);
     const subtotal = lines.reduce((s, l) => s + l.product.price * l.qty, 0);
     const saved = lines.reduce(
-      (s, l) => s + Math.max(0, (l.product.oldPrice || l.product.price) - l.product.price) * l.qty,
+      (s, l) =>
+        s +
+        Math.max(0, (l.product.oldPrice || l.product.price) - l.product.price) *
+          l.qty,
       0
     );
     const percent = state.coupon ? COUPONS[state.coupon] || 0 : 0;
     const couponOff = Math.round((subtotal * percent) / 100);
-    const shipping = subtotal - couponOff >= FREE_SHIPPING_FROM || subtotal === 0 ? 0 : SHIPPING_COST;
+    const shipping =
+      subtotal - couponOff >= FREE_SHIPPING_FROM || subtotal === 0
+        ? 0
+        : SHIPPING_COST;
     return {
       ready: state.ready,
       lines,
@@ -133,9 +151,17 @@ export function StoreProvider({ children }) {
       drawer: state.drawer,
       toast: state.toast,
       add: (product, { qty = 1, color } = {}) => {
-        dispatch({ type: "add", item: { id: product.id, qty, color: color || product.colors?.[0]?.name || "" } });
+        dispatch({
+          type: "add",
+          item: {
+            id: product.id,
+            qty,
+            color: color || product.colors?.[0]?.name || "",
+          },
+        });
       },
-      setQty: (item, qty) => dispatch({ type: "qty", item, qty: Math.min(qty, 10) }),
+      setQty: (item, qty) =>
+        dispatch({ type: "qty", item, qty: Math.min(qty, 10) }),
       remove: (item) => dispatch({ type: "remove", item }),
       clear: () => dispatch({ type: "clear" }),
       toggleWish: (id) => {
@@ -147,7 +173,9 @@ export function StoreProvider({ children }) {
         const clean = code.trim().toUpperCase();
         if (COUPONS[clean]) {
           dispatch({ type: "coupon", code: clean });
-          notify(`کد تخفیف ${COUPONS[clean].toLocaleString("fa-IR")}٪ اعمال شد`);
+          notify(
+            `کد تخفیف ${COUPONS[clean].toLocaleString("fa-IR")}٪ اعمال شد`
+          );
           return true;
         }
         return false;

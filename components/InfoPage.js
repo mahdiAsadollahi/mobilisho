@@ -5,7 +5,7 @@ export default function InfoPage({ title, intro, sections }) {
     <>
       <PageTitle title={title} sub={intro} />
       <Container className="py-14">
-        <div className="mx-auto max-w-[740px] space-y-10">
+        <div className="mx-auto max-w-185 space-y-10">
           {sections.map(([h, p]) => (
             <section key={h}>
               <h2 className="mb-3 text-xl font-extrabold">{h}</h2>

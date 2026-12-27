@@ -12,7 +12,7 @@ import ProductCard from "@/components/ProductCard";
 import Carousel from "@/components/Carousel";
 import Countdown from "@/components/Countdown";
 import BestSellers from "@/components/BestSellers";
-import BundleCard from "@/components/BundleCard";
+import EditorPickCard from "@/components/EditorPickCard";
 import { Container, SectionHead, btnPrimary, btnGhost } from "@/components/ui";
 import { categories } from "@/data/categories";
 import { deals, getProductById, newest, products } from "@/data/products";
@@ -193,40 +193,38 @@ function Deals() {
   );
 }
 
-const bundles = [
+const editorPicks = [
   {
-    title: "پک شروع آیفون",
-    sub: "قاب، گلس و شارژر مناسب هر روز",
-    off: 8,
-    ids: [1, 23, 5],
+    id: 1,
+    reason:
+      "قاب مگ‌سیف با آهنربای قوی؛ بهترین انتخاب برای شارژ بی‌سیم و پایه‌های مغناطیسی.",
   },
   {
-    title: "پک مسافرتی",
-    sub: "شارژ لپ‌تاپ و گوشی در یک کیف",
-    off: 10,
-    ids: [10, 6, 15],
+    id: 23,
+    reason:
+      "گلس سرامیکی با چسب کامل؛ لبه‌ها رو کامل می‌پوشونه و اثر انگشت نمی‌گیره.",
   },
   {
-    title: "پک ورزشی",
-    sub: "ساعت هوشمند، بند اضافه و ایرباد",
-    off: 7,
-    ids: [22, 20, 15],
+    id: 5,
+    reason:
+      "شارژر ۶۵ وات با پورت‌های USB-C و USB-A؛ هم گوشی هم لپ‌تاپ رو سریع شارژ می‌کنه.",
   },
 ];
 
-function Bundles() {
+function EditorPicks() {
   return (
     <section className="pt-20 sm:pt-28">
       <Container>
         <SectionHead
-          title="پک‌های آماده"
-          sub="چند کالا که با هم می‌خوانند، با قیمت بهتر"
+          title="انتخاب سردبیر"
+          sub="چند محصول دست‌چین که به‌نظر ما ارزش خرید دارن"
         />
         <div className="grid gap-5 md:grid-cols-3">
-          {bundles.map((b) => (
-            <BundleCard
-              key={b.title}
-              bundle={{ ...b, items: b.ids.map(getProductById) }}
+          {editorPicks.map(({ id, reason }) => (
+            <EditorPickCard
+              key={id}
+              product={getProductById(id)}
+              reason={reason}
             />
           ))}
         </div>
@@ -389,7 +387,7 @@ export default function HomePage() {
         </Container>
       </section>
       <Deals />
-      <Bundles />
+      <EditorPicks />
       <Why />
       <section className="pt-20 sm:pt-28">
         <Container>

@@ -6,7 +6,7 @@ export default function Logo({ className = "", light = false }) {
     <Link
       href="/"
       aria-label="موبایلی شو"
-      className={`inline-flex items-center gap-2.5 ${
+      className={`inline-flex items-center gap-2.5 bg-white w-fit rounded-2xl px-3 ${
         light ? "text-white" : "text-ink"
       } ${className}`}
     >

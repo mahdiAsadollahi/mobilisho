@@ -25,7 +25,9 @@ function Otp({ value, onChange }) {
       {digits.map((d, i) => (
         <input
           key={i}
-          ref={(el) => (refs.current[i] = el)}
+          ref={(el) => {
+            refs.current[i] = el;
+          }}
           value={d}
           inputMode="numeric"
           autoComplete={i === 0 ? "one-time-code" : "off"}
@@ -67,7 +69,7 @@ export default function AuthForm({ mode }) {
   const [method, setMethod] = useState("otp");
   const [step, setStep] = useState(1);
   const [phone, setPhone] = useState("");
-  const [name, setName] = useState("");
+  const [username, setUsername] = useState("");
   const [pass, setPass] = useState("");
   const [show, setShow] = useState(false);
   const [code, setCode] = useState("");
@@ -151,13 +153,14 @@ export default function AuthForm({ mode }) {
             {step === 1 ? (
               <>
                 {!isLogin ? (
-                  <Field label="نام و نام خانوادگی">
+                  <Field label="نام کاربری">
                     <input
-                      value={name}
-                      onChange={(e) => setName(e.target.value)}
+                      value={username}
+                      onChange={(e) => setUsername(e.target.value)}
                       required
-                      placeholder="مثلا علی رضایی"
-                      className={inputCls}
+                      placeholder="مثلا ali_rezaei"
+                      dir="ltr"
+                      className={`${inputCls} text-start`}
                     />
                   </Field>
                 ) : null}
@@ -270,7 +273,7 @@ export default function AuthForm({ mode }) {
         />
         <div className="absolute inset-0 bg-linear-to-t from-night via-night/60 to-night/30" />
         <div className="relative flex h-full flex-col justify-between p-12 text-white">
-          <Logo light />
+          <Logo />
           <div>
             <p className="max-w-sm text-3xl font-extrabold leading-[1.6]">
               با حساب کاربری، سفارش‌هایت را لحظه‌به‌لحظه ببین.

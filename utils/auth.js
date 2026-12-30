@@ -39,11 +39,38 @@ const generateAuthCode = () => {
   return Math.floor(100000 + Math.random() * 900000).toString();
 };
 
+const validateEmail = (email) => {
+  const pattern =
+    /^(([^<>()\[\]\\.,;:\s@"]+(\.[^<>()\[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
+  return pattern.test(email);
+};
+
+const validatePhone = (phone) => {
+  const pattern = /^(\+98|0)?9\d{9}$/;
+  return pattern.test(phone.replace(/\s+/g, ""));
+};
+
+const validatePassword = (password) => {
+  const pattern =
+    /^(?=.*?[A-Z])(?=.*?[a-z])(?=.*?[0-9])(?=.*?[#?!@$ %^&*-]).{8,}$/g;
+  return pattern.test(password);
+};
+
+const validateUsername = (username) => {
+  return username && username.length >= 3 && username.length <= 30;
+};
+
 export {
   hashPassword,
   verifyPassword,
+  hashAuthCode,
+  verifyAuthCode,
   generateAccessToken,
   verifyAccessToken,
   generateRefreshToken,
+  validateEmail,
+  validatePhone,
+  validatePassword,
+  validateUsername,
   generateAuthCode,
 };

@@ -11,6 +11,17 @@ const verifyPassword = async (password, hashedPassword) => {
   return isValid;
 };
 
+const hashAuthCode = async (code) => {
+  const salt = await genSalt(10);
+  const hashedCode = await hash(code, salt);
+  return hashedCode;
+};
+
+const verifyAuthCode = async (code, hashedCode) => {
+  const isValid = await compare(code, hashedCode);
+  return isValid;
+};
+
 const generateAccessToken = (data) => {
   const token = sign({ ...data }, process.env.AccessTokenSecretKey, {
     expiresIn: "1h",

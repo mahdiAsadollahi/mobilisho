@@ -49,6 +49,11 @@ const userSchema = new Schema(
       type: Boolean,
       default: false,
     },
+    refreshTokens: {
+      type: [String],
+      select: false,
+      default: [],
+    },
   },
   {
     timestamps: true,
